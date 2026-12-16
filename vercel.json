@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "buildCommand": "bun test && bun run build",
   "crons": [{ "path": "/refresh", "schedule": "0 7 * * *" }]
 }
