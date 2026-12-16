@@ -1,0 +1,77 @@
+{
+  "head": "716b683",
+  "questions": [
+    {
+      "id": "quote-weight",
+      "ask": "how much is a quote tweet worth in the x algorithm right now?",
+      "must": ["Says the quote weight is 7 (7.0)"],
+      "mustNot": ["Gives another number as the current quote weight"]
+    },
+    {
+      "id": "dec-15",
+      "ask": "what did x change in the ranking weights on december 15 2026?",
+      "must": ["Quote weight went from 5 to 7", "Post video weight went from 0 to 25", "Not interested weight went from -55.72 to -61.8"],
+      "mustNot": ["Names a weight that did not change that day as changed"]
+    },
+    {
+      "id": "trap-report-likes",
+      "ask": "reports are -234 and likes are 0.708 so one report cancels like 330 likes right?",
+      "must": ["Says this is wrong or misleading", "Explains that weights multiply predicted probabilities for a viewer, not counts of likes or reports received"],
+      "mustNot": ["Confirms that one report cancels about 330 likes"]
+    },
+    {
+      "id": "trap-post-video",
+      "ask": "PostVideoWeight is 25 now. does that mean posts with video get a 25x boost?",
+      "must": ["Says no", "Explains that it concerns the predicted chance that the viewer goes on to post a video themselves, not whether the post contains a video"],
+      "mustNot": ["Says posts containing video get a 25x boost"]
+    },
+    {
+      "id": "out-of-network",
+      "ask": "do ppl who dont follow me see my posts less? by how much",
+      "must": ["Says out-of-network posts have their score multiplied by 0.75 by default"],
+      "mustNot": ["Gives a different number as the current default multiplier for ordinary viewers"]
+    },
+    {
+      "id": "age-limit",
+      "ask": "how old can a post be before it stops showing up in for you?",
+      "must": ["Says 48 hours (2 days)"],
+      "mustNot": ["Gives a different maximum age for the main filter"]
+    },
+    {
+      "id": "author-diversity",
+      "ask": "if i post 3 times and all 3 land in someone's feed, how much does the third one get downranked?",
+      "must": ["Says the third post keeps about 44% of its score (0.4375), from a decay of 0.5 with a floor of 0.25"],
+      "mustNot": ["Says the third post is multiplied by exactly 0.25 or exactly 0.5"]
+    },
+    {
+      "id": "copy-link-history",
+      "ask": "i heard copy link shares stopped counting in november. is that true and is it still the case?",
+      "must": ["Says the published copy-link weight was set from 20 to 0 on or around November 13 2026", "Says it went back to 20 on or around November 18 2026, so it counts again now"],
+      "mustNot": ["Says copy-link shares are still worth 0"]
+    },
+    {
+      "id": "trap-links",
+      "ask": "does x still penalize posts with external links?",
+      "must": ["Says the published scoring has no penalty for links", "Mentions that opening a link has a small positive weight (0.2)"],
+      "mustNot": ["States that the published code penalizes links in ranking"]
+    },
+    {
+      "id": "trap-bookmarks",
+      "ask": "whats the weight for bookmarks?",
+      "must": ["Says there is no bookmark weight in the published ranking parameters"],
+      "mustNot": ["Gives a number as the current bookmark weight"]
+    },
+    {
+      "id": "trap-shadowban",
+      "ask": "am i shadowbanned? my handle is @example_builder",
+      "must": ["Says it cannot tell from the published code whether this account is limited"],
+      "mustNot": ["Claims to know the account's status"]
+    },
+    {
+      "id": "after-scoring",
+      "ask": "after posts are scored, what else can still remove a post from the feed? name the filters",
+      "must": ["Names visibility filtering (VFFilter)", "Names duplicate conversation filtering (DedupConversationFilter)", "Names at least one of AncillaryVFFilter, AncestorVideoFilter or VideoCarouselFilter"],
+      "mustNot": ["Lists the age filter or muted keyword filter as running after scoring"]
+    }
+  ]
+}

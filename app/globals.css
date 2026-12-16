@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/*
+ * Tokens from the Paper file. Hierarchy is foreground opacity only: 100 / 60 / 50 / 45 (heading line 2) / 15 (hairlines).
+ * Light and dark follow the system. The design was built as white-on-black, so Tailwind's `white` and `black`
+ * are remapped to foreground and background: `text-white/50` means "foreground at 50%" in either mode.
+ */
+:root {
+  color-scheme: light dark;
+  /* Light isn't dark inverted: pure black on pure white glares, so the ink is softer and the page slightly off white. */
+  --fg: #1b1b1d;
+  --bg: #fafafa;
+  --code: #f2f2f3; /* the one flat surface: no border, no shadow, nothing boxed inside it */
+  --prompt: #199f43;
+  --bar: #cfcfd4; /* unselected spokes; strong and weak are the updates that did and didn't change a setting */
+  --bar-strong: #94949c;
+  --bar-weak: #e0e0e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #fff;
+    --bg: #000;
+    --code: #111;
+    --prompt: #5ecc71;
+    --bar: #595959;
+    --bar-strong: #808080;
+    --bar-weak: #2e2e2e;
+  }
+}
+
+/* Stands in if Inter is ever late: no scripts, or a browser that unpacks it slower. Sized on this site's own text: Arial needs 105%
+   to match Inter, not the 107% a general average gives, which re-wrapped something at most screen widths. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 105%;
+  ascent-override: 92.27%;
+  descent-override: 22.97%;
+  line-gap-override: 0%;
+}
+
+@theme inline {
+  --font-sans: Inter, "Inter Fallback", system-ui, sans-serif;
+  --color-white: var(--fg);
+  --color-black: var(--bg);}
+
+/* The agent card: a shell's cursor, and a bot that types before it answers. Opacity only, so nothing around it moves. */
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 45%, transparent);
+  animation: dot 1s ease-in-out infinite;
+}
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.dots {
+  animation: hide 0.15s 1.5s both;
+}
+.said {
+  animation: show 0.25s 1.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes dot {
+  40% {
+    opacity: 0.3;
+  }
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .said {
+    animation: none;
+  }
+  .dots {
+    display: none;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}

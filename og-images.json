@@ -1,0 +1,57 @@
+{
+  "system": {
+    "template": "plate",
+    "color": "#000000",
+    "domain": "x-algo",
+    "font": {
+      "family": "Inter",
+      "titleWeight": 500,
+      "labelWeight": 400
+    },
+    "colors": {
+      "light": {
+        "background": "#ffffff",
+        "ink": "#000000",
+        "label": "#808080"
+      },
+      "dark": {
+        "background": "#000000",
+        "ink": "#ffffff",
+        "label": "#808080"
+      },
+      "panel": "#000000"
+    },
+    "margin": 56,
+    "textBottom": 80,
+    "panelGap": 48,
+    "panelWidth": 540,
+    "labelSize": 24,
+    "labelLineHeight": 1.3,
+    "labelGap": 48,
+    "lineHeight": 0.9,
+    "titleSize": {
+      "min": 40,
+      "max": 150
+    },
+    "maxLines": 4
+  },
+  "entries": [
+    {
+      "id": "home",
+      "path": "/",
+      "title": "X's algorithm, for your agent",
+      "group": "Pages",
+      "theme": "dark",
+      "image": {
+        "src": "og/sources/home-dial.png",
+        "focus": {
+          "x": 0.5,
+          "y": 0.5
+        }
+      },
+      "layout": "type-and-image",
+      "version": "d74dc3cd021a",
+      "savedHash": "5de9428d"
+    }
+  ]
+}
