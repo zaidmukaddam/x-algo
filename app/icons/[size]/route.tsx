@@ -10,7 +10,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/icons/[size]
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#000" }}>
-        <Mark size={Math.round(n * 0.62)} />
+        <Mark size={Math.round(n * 0.58)} />
       </div>
     ),
     { width: n, height: n, headers: { "cache-control": "public, max-age=31536000, immutable" } },
